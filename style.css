@@ -23,14 +23,14 @@
      padding: 20px;
 }
 
-.btnContainer {
+.newBookContainer {
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 10px;
 }
 
-.btnContainer button {
+.newBookContainer button {
     background-color: rgb(154, 154, 255);
     border-radius: 10px;
     padding: 10px;
