@@ -1,0 +1,40 @@
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+}
+
+.library {
+    border: 3px solid rgb(197, 240, 255);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: fit-content;
+    margin: 0 auto;
+    justify-content: center;
+}
+
+.book_card {
+     border: 2px solid pink; 
+     padding: 20px;
+}
+
+.btnContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+}
+
+.btnContainer button {
+    background-color: rgb(154, 154, 255);
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+    color: white;
+    font-weight: 500;
+}
