@@ -1,12 +1,15 @@
-const myLibrary = [];
+let myLibrary = [];
 const newBookBtn = document.querySelector("#newBook");
 const bookDialog = document.querySelector("#book-dialog");
 const bookForm = document.querySelector("#book-form");
+const removeBtn = document.querySelector("#remove-btn");
+
 
 
 newBookBtn.addEventListener("click", () => {
     bookDialog.showModal();
 })
+
 
 bookForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -28,6 +31,11 @@ function Book(title, pages,author) {
     this.author = author;
 }
 
+Book.prototype.readStatus = function() {
+    this.read = !this.read;
+
+}
+
 
 function addToLibrary(title, pages, author) {
     const book = new Book(title, pages, author);
@@ -40,16 +48,39 @@ function addToLibrary(title, pages, author) {
 
 
 
-function displayBooks(){
+function displayBooks() {
     const library = document.querySelector(".library");
     library.innerHTML = "";
 
     myLibrary.forEach(book => {
         const bookCard = document.createElement("div")
         bookCard.classList.add("book_card");
-        bookCard.textContent = `${book.title} by ${book.author} - ${book.pages} pages`
+        bookCard.textContent = `${book.title} by ${book.author} - ${book.pages} pages - ${book.read ? "Read" : "Not read"}`;
+
+        const removeBook = document.createElement("button");
+        removeBook.textContent = "Remove book from library";
+        removeBook.id = ("remove-btn");
+
+        removeBook.addEventListener("click", () =>{
+            myLibrary = myLibrary.filter(item => item.id !== book.id);
+            displayBooks();
+        });
+
+         const readBook = document.createElement("button");
+        readBook.textContent = "Read";
+        readBook.id = ("read-btn");
+        
+        readBook.addEventListener("click", () => {
+            book.readStatus();
+            displayBooks();
+        })
+
+
+
         library.appendChild(bookCard);
-    })
+        bookCard.appendChild(removeBook);
+        bookCard.appendChild(readBook);
+    });
 }
 
 addToLibrary("The Hobbit", 320, "J.R.R. Tolkien");

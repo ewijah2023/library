@@ -38,3 +38,13 @@
     color: white;
     font-weight: 500;
 }
+
+#remove-btn, #read-btn {
+    background-color: rgb(154, 154, 255);
+    border-radius: 10px;
+    padding: 10px;
+    border: none;
+    color: white;
+    font-weight: 500;
+    margin: 8px;
+}
