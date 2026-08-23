@@ -75,11 +75,13 @@ function displayBooks() {
             displayBooks();
         })
 
+        const buttonContainer = document.createElement("div");
+        buttonContainer.classList.add("button-container");
+        buttonContainer.appendChild(readBook);
+        buttonContainer.appendChild(removeBook);
 
-
+        bookCard.appendChild(buttonContainer);
         library.appendChild(bookCard);
-        bookCard.appendChild(removeBook);
-        bookCard.appendChild(readBook);
     });
 }
 
