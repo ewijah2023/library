@@ -29,6 +29,7 @@ function Book(title, pages,author) {
     this.title = title;
     this.pages = pages;
     this.author = author;
+    this.read = false;
 }
 
 Book.prototype.readStatus = function() {
@@ -67,7 +68,7 @@ function displayBooks() {
         });
 
          const readBook = document.createElement("button");
-        readBook.textContent = "Read";
+        readBook.textContent = book.read ? "Mark as unread" : "Mark as read";
         readBook.id = ("read-btn");
         
         readBook.addEventListener("click", () => {
