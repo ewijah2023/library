@@ -25,16 +25,17 @@ bookForm.addEventListener("submit", (event) => {
     displayBooks();
 })
 
-function Book(title, pages,author) {
+class Book {
+    constructor(title, pages,author) {
     this.title = title;
     this.pages = pages;
     this.author = author;
     this.read = false;
-}
-
-Book.prototype.readStatus = function() {
+    }
+    readStatus() {
     this.read = !this.read;
 
+}
 }
 
 
