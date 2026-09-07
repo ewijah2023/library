@@ -3,9 +3,15 @@ const newBookBtn = document.querySelector("#newBook");
 const bookDialog = document.querySelector("#book-dialog");
 const bookForm = document.querySelector("#book-form");
 const removeBtn = document.querySelector("#remove-btn");
+const cancelBtn = document.getElementById("cancel");
 
 
 
+
+cancelBtn.addEventListener("click", () => {
+
+    bookDialog.close();
+})
 newBookBtn.addEventListener("click", () => {
     bookDialog.showModal();
 })
